@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운동 루틴 고르기 (v0.1.0)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}select,button{font-size:1rem;padding:.4rem .6rem;margin-right:.4rem}.card{border:1px solid #ccc;border-radius:8px;padding:.6rem .9rem;margin:.5rem 0}.guide{color:#b00;margin-top:1rem}footer{margin-top:2rem;color:#666;font-size:.85rem}</style></head>
+<body>
+<h1>운동 루틴 고르기</h1>
+<p>요일과 부위를 고르고 「보기」를 누르세요. (지어낸 데이터 · v0.1.0 걷는 뼈대)</p>
+<select id="day"><option value="">요일</option></select>
+<select id="part"><option value="">부위</option></select>
+<button id="go">보기</button>
+<div id="out"></div>
+<footer id="foot">지어낸 데이터입니다. <span id="status"></span></footer>
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script>
+Rules.DAYS.forEach(d=>day.add(new Option(d,d)));Rules.PARTS.forEach(p=>part.add(new Option(p,p)));
+go.onclick=()=>{
+  const r=Rules.pick(day.value,part.value,ROUTINES);out.textContent='';
+  if(r.status!=='ok'){const p=document.createElement('p');p.className='guide';p.textContent=r.message;out.append(p);return;}
+  r.items.forEach((it,i)=>{const d=document.createElement('div');d.className='card';d.textContent=(i+1)+'. '+it.name+' · '+it.how;out.append(d);});
+};
+fetch('status.json').then(r=>r.json()).then(s=>{status.textContent='마지막 갱신 '+s.updated+' · 검사 '+s.pass+'/'+s.total+' 통과 · 판 '+s.sha;}).catch(()=>{});
+</script></body></html>
