@@ -1,0 +1,66 @@
+name: check-deploy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 검사표 돌리기 (하나라도 다르면 멈춤)
+        run: node tests/check.js
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 갱신 정보 기록
+        run: node tests/check.js --status docs/status.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  notify-failure:
+    needs: [check, deploy]
+    if: ${{ always() && github.event_name != 'pull_request' && (needs.check.result == 'failure' || needs.deploy.result == 'failure') }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: 실패 이슈 열기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          DAY=$(TZ=Asia/Seoul date +"%Y-%m-%d %H:%M")
+          gh issue create --repo "${{ github.repository }}" \
+            --title "[자동] 실행 실패 — $DAY · 실행 링크" \
+            --body "check-deploy 실행이 실패했습니다. 실행 링크: $RUN_URL (판: ${GITHUB_SHA::7})"
