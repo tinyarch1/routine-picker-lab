@@ -7,14 +7,15 @@
 ## ① 무엇을 하는 사이트인가
 - 요일 · 부위 선택 → 루틴 3개 표시 (월요일 · 수요일 하체, 화요일 상체만 데이터가 있고 나머지는 「준비 중」)
 - 하지 않는 일: 중복 제거, 기준일 표시, 식단 · 의료 조언, 기록 저장
-- v0.1.0 걷는 뼈대입니다.
+- v1.0.0: 이한옥 상무의 인수 조건 AC-01(루틴 3개) · AC-02(안내) · AC-03(README로 켜기)까지입니다. v1.0.0 뒤에는 기능을 더하지 않고, 못 한 것은 아래 「남은 일」에 적습니다.
 
 ## ② 내 계정으로 가져가 켜는 법
 1. 이 저장소 오른쪽 위 **Fork**를 눌러 내 계정으로 복사합니다.
-2. 내 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 바꿉니다.
+2. 내 저장소 **Settings → Pages → Source** 드롭다운에서 **GitHub Actions**를 고릅니다(고르면 바로 저장되고 Save 버튼은 없습니다).
 3. **Actions 탭**에서 **「I understand my workflows, go ahead and enable them」** 버튼으로 워크플로를 켭니다. (fork한 저장소는 꺼진 채로 시작합니다)
-4. Actions 탭 → 왼쪽 **check-deploy** → **Run workflow**를 누르고 2~3분 기다립니다.
-5. Settings → Pages 위쪽의 내 주소(https://내아이디.github.io/routine-picker-lab/)가 열리면 성공입니다.
+4. 왼쪽 **check-deploy**를 눌렀을 때 위쪽에 「This workflow is disabled」가 보이면 **Enable workflow**도 누릅니다. 그래야 **Run workflow** 버튼이 나옵니다.
+5. **Run workflow** → 팝업 안의 초록 **Run workflow**를 한 번 더 누르고 2~3분 기다립니다.
+6. Settings → Pages 위쪽의 내 주소(https://내아이디.github.io/routine-picker-lab/)가 열리면 성공입니다.
 
 비밀값(키 · 비밀번호)은 없습니다. 지어낸 데이터만 씁니다.
 
@@ -32,3 +33,10 @@
 - 검사표(= 손 정답): tests/cases.md
 - 규칙을 바꾸는 순서: 검사표에 기대값을 먼저 적고 → 브랜치에서 코드를 고치고 PR → 초록 확인 → 병합 → 사이트 확인
 - 빨강인 채로 병합했다면 PR 화면의 **Revert** 버튼으로 되돌립니다.
+
+**Fork에서의 주의 (실패 알림):** fork한 저장소는 Issues가 꺼져 있어 「[자동] 실행 실패」 이슈가 열리지 못하고 알림 단계만 빨강으로 보일 수 있습니다. 이슈로 받으려면 Settings → General → Features → Issues를 켜세요.
+
+## ⑤ 남은 일 (v1.0.0에서 하지 않은 것)
+- 월 · 수 하체와 화 상체 말고 나머지 요일 · 부위는 「준비 중」입니다.
+- 중복 루틴 제거, 화면 맨 아래 기준일 · 합성 데이터 표시, 식단 · 의료 조언, 운동 기록 저장
+- 예약 실행(매일 자동 갱신)과 자동 검사 확대
